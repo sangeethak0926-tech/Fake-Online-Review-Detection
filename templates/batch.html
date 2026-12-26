@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batch Review Analysis</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 35px 15px;
+            color: white;
+            background: linear-gradient(135deg, #101c3a, #253b70, #496b9c);
+        }
+
+        header {
+            text-align: center;
+            margin: 20px 0 30px;
+        }
+
+        nav {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 16px;
+            background: white;
+            color: #202b42;
+            box-shadow: 0 12px 35px #0005;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .info {
+            background: #edf2fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 1px dashed #3159a5;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        button, .download {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #3159a5;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover, .download:hover {
+            background: #203f7d;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            background: #edf2fc;
+            border-radius: 8px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #d5e1f5;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Fake Online Review Detection</h1>
+    <p>Batch Review Analysis</p>
+</header>
+
+<nav>
+    <a href="/">Single Review</a>
+    <a href="/batch">Batch Analysis</a>
+</nav>
+
+<div class="container">
+    <h2>Upload Review Dataset</h2>
+
+    <div class="info">
+        <strong>CSV file requirements:</strong>
+        <p>Your CSV must contain:</p>
+        <ul>
+            <li><strong>text_</strong> – Product review text</li>
+            <li><strong>rating</strong> – Product rating (1 to 5)</li>
+        </ul>
+        <p>The system will analyze each review and generate a prediction report.</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label for="file"><strong>Select CSV File</strong></label>
+        <input
+            type="file"
+            id="file"
+            name="file"
+            accept=".csv"
+            required>
+
+        <button type="submit">Analyze CSV</button>
+    </form>
+
+    {% if message %}
+    <div class="message">
+        {{ message }}
+    </div>
+    {% endif %}
+
+    {% if download_ready %}
+    <a class="download" href="/download">Download Prediction Report</a>
+    {% endif %}
+</div>
+
+<footer>
+    AI and Machine Learning Project
+</footer>
+
+</body>
+</html>

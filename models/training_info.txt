@@ -1,0 +1,27 @@
+FAKE ONLINE REVIEW DETECTION
+============================
+
+Dataset records after cleaning: 40420
+Number of features: 12
+Training records: 28294
+Testing records: 12126
+
+KNN CV ROC-AUC:
+0.7365 +/- 0.0038
+
+Decision Tree CV ROC-AUC:
+0.7292 +/- 0.0079
+
+        Model  Accuracy  Precision   Recall  F1 Score  ROC-AUC
+          KNN  0.680109   0.692919 0.647098  0.669225 0.748645
+Decision Tree  0.667079   0.706458 0.571900  0.632097 0.739983
+
+Top 7 Features:
+          Feature  Importance
+      text_length    0.240822
+  uppercase_ratio    0.211247
+     period_count    0.161886
+   repeated_chars    0.153922
+   question_count    0.063903
+       word_count    0.063874
+exclamation_count    0.043806
